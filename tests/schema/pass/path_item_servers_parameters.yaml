@@ -48,6 +48,23 @@ paths:
     head: {}
     options: {}
     trace: {}
+  /things/{thingId}:
+    summary: One thing
+    servers:
+      - url: https://things.example.com
+    parameters:
+      - name: thingId
+        in: path
+        required: true
+        description: The identifier of the thing
+        schema:
+          type: string
+    get:
+      operationId: getThing
+      summary: Get a thing
+      responses:
+        '200':
+          $ref: '#/components/responses/ThingResponse'
 components:
   callbacks:
     transactionCallback:

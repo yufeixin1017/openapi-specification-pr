@@ -64,3 +64,66 @@ paths:
       responses:
         '200':
           description: the user's address
+  # the path item of the linked operation
+  /addresses/{userUuid}:
+    parameters:
+      - name: userUuid
+        in: path
+        required: true
+        description: the unique user identifier, as userUuid
+        schema:
+          type: string
+          format: uuid
+    # linked operation
+    get:
+      operationId: getUserAddressByUUID
+      responses:
+        '200':
+          description: the user's address
+  # the path item of the linked operation
+  /users/query:
+    # linked operation
+    post:
+      operationId: queryUserWithBody
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                userId:
+                  type: string
+      responses:
+        '200':
+          description: the users matching the query
+  # the path item of the linked operation
+  /2.0/repositories/{username}:
+    parameters:
+      - name: username
+        in: path
+        required: true
+        description: the user name
+        schema:
+          type: string
+    # linked operation
+    get:
+      responses:
+        '200':
+          description: the repositories of the user
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/repository'
+components:
+  schemas:
+    repository:
+      type: object
+      properties:
+        name:
+          type: string
+        url:
+          type: string
+          format: uri
